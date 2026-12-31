@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>PolarLab</title>
+<meta name="claude:search" content="PolarLab is a Calculus II polar graphing calculator. Type r₁(θ) and r₂(θ), drag sliders, find intersections, shade the region and get the area integral by Simpson's rule, plus matching Python (NumPy and Matplotlib) code and a Colab notebook. Black graphing-app look with a light mode for projectors, similar in use to Desmos.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="PolarLab">
+<meta name="application-name" content="PolarLab">
+<meta name="description" content="Polar curves, area between curves, and matching Python code for Calculus II.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14'/%3E%3Cg fill='none' stroke='%23444' stroke-width='1.5'%3E%3Ccircle cx='32' cy='32' r='12'/%3E%3Ccircle cx='32' cy='32' r='23'/%3E%3Cpath d='M9 32h46M32 9v46'/%3E%3C/g%3E%3Cg fill='none' stroke-width='4'%3E%3Ccircle cx='32' cy='22' r='13' stroke='%23f0503c'/%3E%3Ccircle cx='32' cy='38' r='13' stroke='%232f8cf0'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+html{--bg:#000;--pane:#0c0c0d;--field:#18181a;--line:#2b2b2f;--ink:#f4f4f5;--dim:#a5a5ad;--grid:#29292d;--axis:#5a5a62;--bad:#ff8a7a;--warn:#ffd166;--warnbg:#241c06;--kw:#ff9d8a;--str:#a5d6a7;--num:#8cc8ff;--com:#8b8b94;color-scheme:dark}
+html.light{--bg:#fff;--pane:#f6f6f7;--field:#fff;--line:#d2d2d7;--ink:#0b0b0c;--dim:#55555e;--grid:#dedee3;--axis:#8a8a93;--bad:#b3261e;--warn:#6b4a00;--warnbg:#fff3cf;--kw:#b3261e;--str:#1b6e2c;--num:#0b57b0;--com:#6a6a73;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) 0 env(safe-area-inset-left,0)}
+button,input,select{font:inherit;color:inherit}
+button,select,.txt{background:var(--field);border:1px solid var(--line);border-radius:8px;min-height:38px;padding:0 12px}
+button{cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--dim)}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid #2f8cf0;outline-offset:2px}
+h2{font-size:15px;font-weight:650;margin:0}
+.dim{color:var(--dim);font-size:13px}
+.err{color:var(--bad);font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.math,.txt,pre,code{direction:ltr;unicode-bidi:isolate;text-align:left}
+.math{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.uni{font-family:Cambria,"STIX Two Math",Georgia,serif;font-size:1.12em}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+header{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--line);flex:none}
+header h1{font-size:19px;letter-spacing:-.01em;margin:0}
+header .dim{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+main{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr) auto minmax(0,1.15fr)/minmax(0,1fr)}
+#stage{position:relative;grid-area:1/1;border-bottom:1px solid var(--line)}
+nav{grid-area:2/1;display:flex;background:var(--pane);border-bottom:1px solid var(--line)}
+nav button{flex:1;border:0;border-radius:0;background:none;min-height:46px;padding:0 4px;color:var(--dim);border-bottom:2px solid transparent;font-weight:550}
+@media(max-width:480px){nav .lg{display:none}}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.panel{grid-area:3/1;overflow-y:auto;background:var(--pane);padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px));display:none;overscroll-behavior:contain}
+main[data-tab=curves] #pCurves,main[data-tab=area] #pArea,main[data-tab=py] #pPy,main[data-tab=run] #pRun{display:flex;flex-direction:column;gap:16px}
+.panel>*{flex:none}
+@media(max-width:1079px){button,select,.txt{min-height:44px}.txt,select{font-size:16px}}
+@media(max-width:1079px) and (max-height:520px) and (orientation:landscape){main{grid-template:auto minmax(0,1fr)/minmax(0,1.1fr) minmax(0,1fr)}#stage{grid-area:1/1/3/2;border-right:1px solid var(--line)}nav{grid-area:1/2}.panel{grid-area:2/2}}
+@media(min-width:1080px){
+main{grid-template:auto minmax(0,1fr)/352px minmax(0,1fr) clamp(350px,29vw,480px)}
+#stage{grid-area:1/2/3/3;border:0;border-inline:1px solid var(--line)}
+nav{grid-area:1/3}#tCurves{display:none}.panel{grid-area:2/3}
+main #pCurves{grid-area:1/1/3/2;display:flex;flex-direction:column;gap:18px}
+main[data-tab=curves] #pArea{display:flex;flex-direction:column;gap:16px}}
+</style>
+</head>
+<body>
+<header>
+<svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true" fill="none"><circle cx="32" cy="32" r="30" stroke="var(--line)" stroke-width="2"/><path d="M2 32h60M32 2v60" stroke="var(--line)" stroke-width="2"/><circle cx="32" cy="21" r="15" stroke="#f0503c" stroke-width="5"/><circle cx="32" cy="41" r="15" stroke="#2f8cf0" stroke-width="5"/></svg>
+<h1>PolarLab</h1><span class="dim">Polar curves, area and Python</span>
+<button id="theme" aria-pressed="false">Light mode</button>
+</header>
+
+<main data-tab="curves">
+<style>
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#stage canvas:active{cursor:grabbing}
+#stage canvas:focus-visible{outline-offset:-3px}
+.zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+.zoom button{min-width:44px;min-height:44px;font-size:15px}
+@media(max-width:1079px){.zoom{flex-direction:column;align-items:flex-end}.zoom .lg{display:none}}
+#badge{position:absolute;left:12px;top:10px;padding:5px 11px;border-radius:8px;background:var(--pane);border:1px solid var(--line);font-variant-numeric:tabular-nums;font-weight:600;pointer-events:none;max-width:calc(100% - 24px)}
+#tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--pane);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre;box-shadow:0 4px 16px #0005}
+</style>
+<section id="stage" aria-label="Polar graph">
+<canvas id="cv" tabindex="0" role="img" aria-label="Interactive polar graph. Arrow keys pan, plus and minus zoom, 0 resets the view."></canvas>
+<div id="badge"></div><div id="tip" hidden></div>
+<div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view">Reset<span class="lg">&nbsp;view</span></button></div>
+</section>
+
+<nav role="tablist" aria-label="Panels">
+<button role="tab" id="tCurves" data-t="curves" aria-controls="pCurves">Curves</button>
+<button role="tab" id="tArea" data-t="area" aria-controls="pArea">Area</button>
+<button role="tab" id="tPy" data-t="py" aria-controls="pPy">Python<span class="lg">&nbsp;code</span></button>
+<button role="tab" id="tRun" data-t="run" aria-controls="pRun">Run<span class="lg">&nbsp;Python</span></button>
+</nav>
+
+<style>
+.block{display:flex;flex-direction:column;gap:8px}
+.block+.block{border-top:1px solid var(--line);padding-top:16px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--dim)}
+label.f select,label.f input{color:var(--ink);font-size:15px;width:100%}
+@media(max-width:1079px){label.f select,label.f input{font-size:16px}}
+.txt{font-family:ui-monospace,Menlo,Consolas,monospace;width:100%}
+.txt[aria-invalid=true]{border-color:var(--bad)}
+.curve{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.curve>label{font-weight:650;white-space:nowrap}
+.curve input[type=color]{width:38px;height:38px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--field);cursor:pointer}
+.curve button{padding:0;width:40px;display:grid;place-items:center}
+.curve button[aria-pressed=false]{color:var(--dim)}.curve button[aria-pressed=true] .off{display:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:inline-flex}.seg button{border-radius:0;min-height:34px;font-size:13px}.seg button:first-child{border-radius:8px 0 0 8px;border-right:0}.seg button:last-child{border-radius:0 8px 8px 0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.par{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center}
+.par b{font-family:Cambria,Georgia,serif;font-style:italic;font-size:17px}
+.par b span{font-style:normal;font-family:system-ui,sans-serif;font-size:14px;font-variant-numeric:tabular-nums;font-weight:500}
+.par input[type=range]{width:100%;accent-color:var(--ink);height:32px}
+.par .lim{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.par .lim label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dim)}
+.par .lim input{width:100%;min-height:34px;padding:0 6px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
+.hit{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.hit span{flex:1;font-variant-numeric:tabular-nums}.hit button{min-width:44px;padding:0 10px}
+</style>
+<section class="panel" id="pCurves" role="tabpanel" aria-labelledby="tCurves">
+<div class="block">
+<label class="f" for="preset">Preset<select id="preset"></select></label>
+</div>
+<div class="block" id="curves">
+<div class="curve"><label for="e1">r₁(θ)</label><input class="txt" id="e1" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"><input type="color" id="c1" aria-label="Colour of r₁"><button title="Show or hide" id="v1" aria-pressed="true" aria-label="Show r₁"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="off" d="M3 21 21 3"/></svg></button></div>
+<div class="math" id="m1"></div><div class="err" id="x1" role="status"></div>
+<div class="curve"><label for="e2">r₂(θ)</label><input class="txt" id="e2" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="optional"><input type="color" id="c2" aria-label="Colour of r₂"><button title="Show or hide" id="v2" aria-pressed="true" aria-label="Show r₂"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="off" d="M3 21 21 3"/></svg></button></div>
+<div class="math" id="m2"></div><div class="err" id="x2" role="status"></div>
+<div class="row"><button id="swap">Swap r₁ ↔ r₂</button></div>
+<div class="dim">Use sin, cos, tan, sec, csc, cot, sqrt, abs, exp, log (natural), pi, e. Any other letter becomes a slider.</div>
+</div>
+<div class="block" id="parBox" hidden><h2>Sliders</h2><div id="pars" class="block"></div></div>
+<div class="block">
+<label class="f" for="mode">Area calculation<select id="mode"></select></label>
+<div class="row" style="justify-content:space-between"><h2>Limits</h2><div class="seg" role="group" aria-label="Angle unit"><button id="uRad" aria-pressed="true">Radians</button><button id="uDeg" aria-pressed="false">Degrees</button></div></div>
+<div class="two">
+<label class="f" for="lo">Start α<input class="txt" id="lo" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+<label class="f" for="hi">End β<input class="txt" id="hi" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+</div>
+<div class="dim" id="limRead" role="status"></div>
+</div>
+<div class="block">
+<button id="find">Find intersections</button>
+<div id="hits" role="status"></div>
+</div>
+</section>
+
+<style>
+#big{font-size:clamp(34px,4vw,46px);line-height:1.1;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#bigpi{font-size:17px;font-variant-numeric:tabular-nums}
+.note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:14px}
+#notes{display:flex;flex-direction:column;gap:8px}#notes:empty{display:none}
+#pArea .math{font-size:16px}#pArea .katex{font-size:1.07em}
+</style>
+<section class="panel" id="pArea" role="tabpanel" aria-labelledby="tArea">
+<div><div class="dim" id="modeName"></div><div id="big" aria-live="polite"></div><div id="bigpi" class="dim"></div></div>
+<div id="notes" role="status"></div>
+<div class="block"><h2>Formula</h2><div class="math" id="fGen"></div></div>
+<div class="block"><h2>With your curves and limits</h2><div class="math" id="fPlug"></div></div>
+<div class="block"><h2>Method</h2><div class="dim" id="how"></div></div>
+</section>
+
+<style>
+pre{margin:0;padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:auto;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;tab-size:4}
+pre .k{color:var(--kw)}pre .s{color:var(--str)}pre .n{color:var(--num)}pre .c{color:var(--com)}
+.tick{display:flex;gap:10px;align-items:center;min-height:36px;cursor:pointer}.tick input{width:18px;height:18px;accent-color:var(--ink)}
+#fig{width:100%;height:auto;border-radius:8px;background:#fff}
+#pPy a,#pRun a{color:var(--num)}
+</style>
+<section class="panel" id="pPy" role="tabpanel" aria-labelledby="tPy">
+<div class="row"><button class="main" id="copy">Copy code</button><button id="dlpy">Download .py</button><button id="dlnb">Download .ipynb</button></div>
+<div class="dim" id="dlmsg" role="status">For Google Colab: upload the .ipynb, or paste the code into a <a href="https://colab.research.google.com/#create=true" target="_blank" rel="noopener">new notebook</a>.</div>
+<label class="tick"><input type="checkbox" id="sym">Include a commented SymPy snippet for the exact value</label>
+<pre dir="ltr" tabindex="0" aria-label="Generated Python code"><code id="code"></code></pre>
+</section>
+
+<section class="panel" id="pRun" role="tabpanel" aria-labelledby="tRun">
+<div class="row"><button class="main" id="run">Run Python in browser</button></div>
+<div class="dim" id="runmsg" role="status">Runs the script from the Python tab with Pyodide. The first run downloads about 25 MB from jsDelivr, so it needs a connection.</div>
+<div class="note" id="runerr" hidden></div>
+<pre dir="ltr" id="out" hidden aria-label="Program output"></pre>
+<img id="fig" alt="Matplotlib figure produced by the script" hidden>
+</section>
+</main>
+
+<script>
+/* ============ 1. Expression parser (built in, always used) ============
+   One syntax tree feeds plotting, formulas, Python and SymPy, so they cannot disagree. */
+const $ = id => document.getElementById(id), PI = Math.PI, TAU = 2 * PI;
+const FN = {
+  sin: Math.sin, cos: Math.cos, tan: Math.tan, sec: x => 1 / Math.cos(x), csc: x => 1 / Math.sin(x), cot: x => 1 / Math.tan(x),
+  asin: Math.asin, acos: Math.acos, atan: Math.atan, sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh,
+  sqrt: Math.sqrt, cbrt: Math.cbrt, abs: Math.abs, exp: Math.exp, log: Math.log, log10: Math.log10
+};
+const ALIAS = { arcsin: 'asin', arccos: 'acos', arctan: 'atan', ln: 'log' };
+const GREEK = ['alpha', 'beta', 'gamma', 'delta', 'lambda', 'omega', 'phi'];
+const WORDS = [...Object.keys(FN), ...Object.keys(ALIAS), ...GREEK, 'theta', 'pi'].sort((a, b) => b.length - a.length);
+
+function tokenize(src) {
+  let s = src
+    .replace(/[−–—]/g, '-').replace(/[×·⋅∗]/g, '*').replace(/÷/g, '/').replace(/\*\*/g, '^')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => '^' + [...m].map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join(''))
+    .replace(/√/g, ' sqrt ').replace(/[θϑΘ]/g, ' theta ').replace(/[πΠ]/g, ' pi ')
+    .replace(/α/g, ' alpha ').replace(/β/g, ' beta ').replace(/γ/g, ' gamma ').replace(/δ/g, ' delta ').replace(/λ/g, ' lambda ').replace(/ω/g, ' omega ').replace(/[φϕ]/g, ' phi ')
+    .replace(/[\[{]/g, '(').replace(/[\]}]/g, ')').replace(/\\/g, '')
+    .replace(/^\s*r\s*_?[12₁₂]?\s*(\(\s*(theta)\s*\))?\s*=/, '');
+  const out = []; let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (/\s/.test(c)) { i++; continue; }
+    let m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+    if (m) {
+      if (s[i + m[0].length] === '.') throw Error('Check the number “' + m[0] + '.”');
+      let t = m[0].replace(/\.$/, ''); if (t[0] === '.') t = '0' + t; t = t.replace(/^0+(?=\d)/, '');
+      out.push({ k: 'n', s: t, v: +t }); i += m[0].length; continue;
+    }
+    m = /^log_?10(?=\s*\()/i.exec(s.slice(i));
+    if (m) { out.push({ k: 'f', n: 'log10' }); i += m[0].length; continue; }
+    m = /^[A-Za-z]+/.exec(s.slice(i));
+    if (m) {
+      let w = m[0]; i += w.length;
+      while (w) {
+        const low = w.toLowerCase(), hit = WORDS.find(x => low.startsWith(x) && x !== 'log10');
+        if (hit) {
+          const n = ALIAS[hit] || hit; w = w.slice(hit.length);
+          out.push(FN[n] ? { k: 'f', n } : hit === 'pi' ? { k: 'c', n: 'pi' } : hit === 'theta' ? { k: 't' } : { k: 'v', n: hit });
+        } else {
+          let n = w[0]; w = w.slice(1);
+          if (!w) { const u = /^_([A-Za-z0-9]+)/.exec(s.slice(i)); if (u) { n += '_' + u[1]; i += u[0].length; } }
+          if (n === 'r') throw Error('r cannot appear in its own formula');
+          out.push(n === 'e' ? { k: 'c', n: 'e' } : { k: 'v', n });
+        }
+      }
+      continue;
+    }
+    if ('+-*/^()|'.includes(c)) { out.push({ k: c }); i++; continue; }
+    throw Error(c === '=' ? 'Enter only the right-hand side of r = …' : c === ',' ? 'Use a point for decimals, not a comma' : 'Unexpected character “' + c + '”');
+  }
+  return out;
+}
+
+function parse(src) {
+  const T = tokenize(src); let p = 0, bars = 0, depth = 0;
+  if (!T.length) throw Error('Enter an expression');
+  const pk = () => T[p] ? T[p].k : null, bin = (o, a, b) => ({ t: 'b', o, a, b });
+  function expr() {
+    if (++depth > 200) throw Error('Too many nested brackets');
+    let a = term();
+    while (pk() === '+' || pk() === '-') { const o = T[p++].k; a = bin(o, a, term()); }
+    depth--; return a;
+  }
+  const starts = () => { const k = pk(); return k === 'n' || k === 't' || k === 'c' || k === 'v' || k === 'f' || k === '(' || (k === '|' && !bars); };
+  function term() {
+    if (pk() === '-') { p++; return { t: 'u', a: term() }; } /* −a/b reads as −(a/b) */
+    let a = unary();
+    for (;;) {
+      if (pk() === '*' || pk() === '/') { const o = T[p++].k; a = bin(o, a, unary()); }
+      else if (starts()) a = bin('*', a, power());
+      else return a;
+    }
+  }
+  function unary() {
+    if (pk() === '-') { p++; return { t: 'u', a: unary() }; }
+    if (pk() === '+') { p++; return unary(); }
+    return power();
+  }
+  function power() { const a = atom(); if (pk() === '^') { p++; return bin('^', a, unary()); } return a; }
+  function group(close) {
+    const a = expr();
+    if (pk() !== close) throw Error(close === ')' ? 'Missing closing bracket )' : 'Missing closing |');
+    p++; return a;
+  }
+  function atom() {
+    const x = T[p++];
+    if (!x) throw Error('The expression is incomplete');
+    if (x.k === 'n') return { t: 'n', v: x.v, s: x.s };
+    if (x.k === 't') return { t: 'th' };
+    if (x.k === 'c') return { t: 'c', n: x.n };
+    if (x.k === 'v') return { t: 'v', n: x.n };
+    if (x.k === '(') { const b = bars; bars = 0; const a = group(')'); bars = b; return a; }
+    if (x.k === '|') { bars++; const a = group('|'); bars--; return { t: 'f', n: 'abs', a }; }
+    if (x.k === 'f') {
+      let e = null;
+      if (pk() === '^') {
+        p++;
+        if (pk() === '-') throw Error('Write ' + x.n + '^-1 as a' + x.n + '(…) or 1/' + x.n + '(…)');
+        e = atom();
+      }
+      let a;
+      if (pk() === '(') { p++; const b = bars; bars = 0; a = group(')'); bars = b; }
+      else if (pk() === 'n' || pk() === 't' || pk() === 'c' || pk() === 'v' || pk() === '-' || (pk() === '|' && !bars)) {
+        const neg = pk() === '-'; if (neg) p++;
+        if (!pk() || '+-*/^)'.includes(pk())) throw Error(x.n + ' needs an argument, like ' + x.n + '(theta)');
+        a = power(); while (['n', 't', 'c', 'v'].includes(pk())) a = bin('*', a, power());
+        if (neg) a = { t: 'u', a };
+      } else throw Error(x.n + ' needs an argument, like ' + x.n + '(theta)');
+      const f = { t: 'f', n: x.n, a };
+      return e ? bin('^', f, e) : f;
+    }
+    throw Error(x.k === ')' ? 'Unexpected closing bracket )' : 'Something is missing before “' + x.k + '”');
+  }
+  const a = expr();
+  if (p < T.length) throw Error(pk() === ')' ? 'Extra closing bracket )' : 'Could not read the whole expression');
+  return a;
+}
+
+function compile(n) {
+  if (n.t === 'n') { const v = n.v; return () => v; }
+  if (n.t === 'c') { const v = n.n === 'pi' ? PI : Math.E; return () => v; }
+  if (n.t === 'th') return th => th;
+  if (n.t === 'v') { const k = n.n; return (th, P) => P[k]; }
+  const a = compile(n.a);
+  if (n.t === 'u') return (th, P) => -a(th, P);
+  if (n.t === 'f') { const f = FN[n.n]; return (th, P) => f(a(th, P)); }
+  const b = compile(n.b);
+  return { '+': (t, P) => a(t, P) + b(t, P), '-': (t, P) => a(t, P) - b(t, P), '*': (t, P) => a(t, P) * b(t, P), '/': (t, P) => a(t, P) / b(t, P), '^': (t, P) => Math.pow(a(t, P), b(t, P)) }[n.o];
+}
+function walk(n, f) { f(n); if (n.a) walk(n.a, f); if (n.b) walk(n.b, f); }
+const varsOf = n => { const s = new Set(); if (n) walk(n, x => x.t === 'v' && s.add(x.n)); return [...s]; };
+const hasTh = n => { let h = false; walk(n, x => { if (x.t === 'th') h = true; }); return h; };
+
+/* ============ 2. Tree to TeX / Unicode / Python / SymPy / math.js ============ */
+const num = v => Object.is(v, -0) ? '0' : String(+(+v).toPrecision(10));
+const plain = v => { const s = num(v); return /e/.test(s) ? (+v).toFixed(12).replace(/\.?0+$/, '') : s; };
+const prec = (n, P) => n.t === 'b' ? { '+': 1, '-': 1, '*': 2, '/': 2, '^': 3 }[n.o] : n.t === 'u' ? 1.5 : n.t === 'v' && P && P[n.n] < 0 ? 1.5 : 4;
+const TEXF = { asin: '\\arcsin', acos: '\\arccos', atan: '\\arctan', log: '\\ln', log10: '\\log_{10}' };
+const vTex = n => GREEK.includes(n) ? '\\' + n : n.includes('_') ? n.replace(/_(.+)/, '_{$1}') : n;
+function tex(n, P) {
+  const w = (x, m) => prec(x, P) < m ? '\\left(' + tex(x, P) + '\\right)' : tex(x, P);
+  if (n.t === 'n') return n.s;
+  if (n.t === 'c') return n.n === 'pi' ? '\\pi' : 'e';
+  if (n.t === 'th') return '\\theta';
+  if (n.t === 'v') return P ? plain(P[n.n]) : vTex(n.n);
+  if (n.t === 'u') return '-' + w(n.a, 2);
+  if (n.t === 'f') {
+    const a = tex(n.a, P);
+    if (n.n === 'sqrt') return '\\sqrt{' + a + '}';
+    if (n.n === 'cbrt') return '\\sqrt[3]{' + a + '}';
+    if (n.n === 'abs') return '\\left|' + a + '\\right|';
+    if (n.n === 'exp') return 'e^{' + a + '}';
+    return (TEXF[n.n] || '\\' + n.n) + '\\left(' + a + '\\right)';
+  }
+  if (n.o === '^') {
+    const e = tex(n.b, P);
+    if (n.a.t === 'f' && /^(sin|cos|tan|sec|csc|cot)$/.test(n.a.n) && n.b.t === 'n') return '\\' + n.a.n + '^{' + e + '}\\left(' + tex(n.a.a, P) + '\\right)';
+    if (n.a.t === 'f' && n.a.n === 'exp') return '\\left(' + tex(n.a, P) + '\\right)^{' + e + '}';
+    return '{' + w(n.a, 4) + '}^{' + e + '}';
+  }
+  if (n.o === '/') return '\\frac{' + tex(n.a, P) + '}{' + tex(n.b, P) + '}';
+  if (n.o === '*') { const a = w(n.a, 1.5), b = w(n.b, 2); return a + (/^[{]?[\d.]/.test(b) || /\d$/.test(a) && /^\\frac/.test(b) ? '\\cdot ' : ' ') + b; }
+  const b = w(n.b, n.o === '-' ? 2 : 1);
+  return tex(n.a, P) + ' ' + n.o + ' ' + (b[0] === '-' ? '\\left(' + b + '\\right)' : b);
+}
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹', GU = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', lambda: 'λ', omega: 'ω', phi: 'φ' };
+function uni(n, P) {
+  const w = (x, m) => prec(x, P) < m ? '(' + uni(x, P) + ')' : uni(x, P);
+  if (n.t === 'n') return n.s;
+  if (n.t === 'c') return n.n === 'pi' ? 'π' : 'e';
+  if (n.t === 'th') return 'θ';
+  if (n.t === 'v') return P ? plain(P[n.n]).replace('-', '−') : GU[n.n] || n.n;
+  if (n.t === 'u') return '−' + w(n.a, 2);
+  if (n.t === 'f') { const a = uni(n.a, P); return n.n === 'abs' ? '|' + a + '|' : ({ sqrt: '√', cbrt: '∛', log: 'ln', log10: 'log₁₀', asin: 'arcsin', acos: 'arccos', atan: 'arctan' }[n.n] || n.n) + '(' + a + ')'; }
+  if (n.o === '^') {
+    const e = n.b.t === 'n' && /^\d+$/.test(n.b.s) ? [...n.b.s].map(c => SUP[c]).join('') : '^' + w(n.b, 4);
+    return n.a.t === 'f' && /^(sin|cos|tan|sec|csc|cot)$/.test(n.a.n) && e[0] !== '^' ? n.a.n + e + '(' + uni(n.a.a, P) + ')' : w(n.a, 4) + e;
+  }
+  if (n.o === '/') return w(n.a, 2) + '/' + w(n.b, 3);
+  if (n.o === '*') { const b = w(n.b, 2); return w(n.a, 1.5) + (/^[\d.]/.test(b) ? '·' : /^[a-z√]/.test(b) ? ' ' : '') + b; }
+  const b = w(n.b, n.o === '-' ? 2 : 1);
+  return uni(n.a, P) + (n.o === '-' ? ' − ' : ' + ') + (b[0] === '−' ? '(' + b + ')' : b);
+}
+const pyName = n => n.length > 1 ? 'p_' + n : n;
+function py(n, S) { /* S = true for SymPy */
+  const w = (x, m) => prec(x) < m ? '(' + py(x, S) + ')' : py(x, S), M = S ? 'sp.' : 'np.';
+  const isNum = x => { let k = true; walk(x, y => { if (y.t === 'th' || y.t === 'v' || y.t === 'c') k = false; }); return k; };
+  const lit = (x, m) => S && isNum(x) ? 'sp.S(' + py(x, S) + ')' : w(x, m);
+  if (n.t === 'n') return S && n.s.includes('.') ? 'sp.Rational("' + n.s + '")' : n.s;
+  if (n.t === 'c') return n.n === 'pi' ? M + 'pi' : S ? 'sp.E' : 'np.e';
+  if (n.t === 'th') return 'theta';
+  if (n.t === 'v') return pyName(n.n);
+  if (n.t === 'u') return '-' + w(n.a, 2);
+  if (n.t === 'f') {
+    const a = py(n.a, S);
+    if (n.n === 'log10' && S) return 'sp.log(' + a + ', 10)';
+    if (!S && n.n === 'sec') return '(1/np.cos(' + a + '))';
+    if (!S && n.n === 'csc') return '(1/np.sin(' + a + '))';
+    if (!S && n.n === 'cot') return '(1/np.tan(' + a + '))';
+    return M + ((S ? { abs: 'Abs' } : { asin: 'arcsin', acos: 'arccos', atan: 'arctan' })[n.n] || n.n) + '(' + a + ')';
+  }
+  if (n.o === '^') return lit(n.a, 4) + '**' + w(n.b, 3);
+  if (n.o === '/') return lit(n.a, 2) + '/' + w(n.b, 3);
+  if (n.o === '*') return w(n.a, 1.5) + '*' + w(n.b, prec(n.b) === 2 && n.b.o === '/' ? 3 : 2);
+  return py(n.a, S) + ' ' + n.o + ' ' + w(n.b, n.o === '-' ? 2 : 1);
+}
+function mj(n) {
+  if (n.t === 'n') return n.s;
+  if (n.t === 'c') return n.n;
+  if (n.t === 'th') return 'theta';
+  if (n.t === 'v') return 'p_' + n.n;
+  if (n.t === 'u') return '(-' + mj(n.a) + ')';
+  if (n.t === 'f') return n.n + '(' + mj(n.a) + ')';
+  return '(' + mj(n.a) + n.o + mj(n.b) + ')';
+}
+
+/* Recognise k·π/d */
+function piFrac(v, tol = 1e-9) {
+  if (Math.abs(v) < tol) return { k: 0, d: 1 };
+  for (const d of [1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 16, 18, 20, 24]) { const k = Math.round(v / PI * d); if (k && Math.abs(k * PI / d - v) < tol * Math.max(1, Math.abs(v))) return { k, d }; }
+  return null;
+}
+function piStr(v, kind, tol) { /* kind: u unicode, x tex, p typed text, y numpy, s sympy */
+  const f = piFrac(v, tol);
+  if (!f) return kind === 'u' ? v.toFixed(4).replace('-', '−') : String(+v.toPrecision(15));
+  if (!f.k) return '0';
+  const s = f.k < 0 ? (kind === 'u' ? '−' : '-') : '', k = Math.abs(f.k), pi = { u: 'π', x: '\\pi', p: 'pi', y: 'np.pi', s: 'sp.pi' }[kind], star = kind === 'u' || kind === 'x' ? '' : '*';
+  const top = (k > 1 ? k + star : '') + pi;
+  return kind === 'x' && f.d > 1 ? s + '\\frac{' + top + '}{' + f.d + '}' : s + top + (f.d > 1 ? '/' + f.d : '');
+}
+
+/* ============ 3. Numerics ============ */
+const NS = 4000;
+function simpson(f, a, b) { /* composite Simpson; the half-resolution value is an error check */
+  const h = (b - a) / NS; let s = 0, c = 0;
+  for (let i = 0; i <= NS; i++) {
+    const y = f(a + i * h), end = i === 0 || i === NS;
+    s += y * (end ? 1 : i % 2 ? 4 : 2);
+    if (i % 2 === 0) c += y * (end ? 1 : (i / 2) % 2 ? 4 : 2);
+  }
+  const v = s * h / 3, half = c * 2 * h / 3;
+  return { v, ok: isFinite(v) && Math.abs(v) < 1e12 && Math.abs(v - half) <= 1e-2 * Math.max(1e-3, Math.abs(v)) };
+}
+function roots(f, a, b, n = 7200) {
+  const out = [], h = (b - a) / n, add = t => {
+    const s = piFrac(t, 2e-3 / Math.max(1, Math.abs(t)));
+    if (s) { const q = s.k * PI / s.d, y = Math.abs(f(q)); if (y <= Math.abs(f(t)) + 1e-12 && y < 1e-9) t = q; }
+    if (t < a - 1e-9 || t > b + 1e-9) return;
+    if (!out.some(x => Math.abs(x - t) < 1e-5)) out.push(t);
+  };
+  let zeros = 0, y0 = f(a), yp = NaN;
+  for (let i = 1; i <= n + 1; i++) {
+    const t0 = a + (i - 1) * h, t1 = a + i * h;
+    if (Math.abs(y0) < 1e-13) { zeros++; if (zeros > n / 4) return null; add(t0); }
+    if (i > n) break;
+    const y1 = f(t1);
+    if (y0 * y1 < 0) {
+      let l = t0, r = t1, yl = y0;
+      for (let k = 0; k < 60; k++) { const m = (l + r) / 2, ym = f(m); if (yl * ym <= 0) r = m; else { l = m; yl = ym; } }
+      const t = (l + r) / 2; if (Math.abs(f(t)) < 1e-6 * Math.max(1, Math.abs(y0) + Math.abs(y1))) add(t);
+    } else if (Math.abs(y0) < Math.abs(yp) && Math.abs(y0) <= Math.abs(y1) && y0 !== 0) { /* curves that touch without crossing */
+      let l = t0 - h, r = t1;
+      for (let k = 0; k < 80; k++) { const p = l + (r - l) / 3, q = r - (r - l) / 3; if (Math.abs(f(p)) < Math.abs(f(q))) r = q; else l = p; }
+      const t = (l + r) / 2; if (Math.abs(f(t)) < 1e-10) add(t);
+    }
+    yp = y0; y0 = y1;
+  }
+  return out.sort((x, y) => x - y);
+}
+
+/* ============ 4. State ============ */
+const MODES = {
+  single: { n: 'Single curve (r₁)', x: 'A=\\frac12\\int_\\alpha^\\beta r_1(\\theta)^2\\,d\\theta', u: 'A = ½ ∫[α, β] r₁(θ)² dθ' },
+  between: { n: 'Between two curves (r₁ outer, r₂ inner)', x: 'A=\\frac12\\int_\\alpha^\\beta\\left(r_1(\\theta)^2-r_2(\\theta)^2\\right)d\\theta', u: 'A = ½ ∫[α, β] (r₁(θ)² − r₂(θ)²) dθ' },
+  inout: { n: 'Inside r₁ and outside r₂', x: 'A=\\frac12\\int_\\alpha^\\beta\\max\\left(r_1(\\theta)^2-r_2(\\theta)^2,\\,0\\right)d\\theta', u: 'A = ½ ∫[α, β] max(r₁(θ)² − r₂(θ)², 0) dθ' },
+  abs: { n: 'Absolute area between', x: 'A=\\frac12\\int_\\alpha^\\beta\\left|r_1(\\theta)^2-r_2(\\theta)^2\\right|d\\theta', u: 'A = ½ ∫[α, β] |r₁(θ)² − r₂(θ)²| dθ' },
+  common: { n: 'Inside both (common area)', x: 'A=\\frac12\\int_\\alpha^\\beta\\min\\left(r_1(\\theta)^2,\\,r_2(\\theta)^2\\right)d\\theta', u: 'A = ½ ∫[α, β] min(r₁(θ)², r₂(θ)²) dθ' }
+};
+const PRESETS = [
+  ['Inside circle, outside cardioid', '3*sin(theta)', '1 + sin(theta)', 'pi/6', '5*pi/6', 'between'],
+  ['Rose curve (4 petals)', '3*cos(2*theta)', '', '0', '2*pi', 'single'],
+  ['Inside cardioid, outside circle', '1 + cos(theta)', '1', '-pi/2', 'pi/2', 'between'],
+  ['Limaçon with inner loop', '1 + 2*cos(theta)', '', '0', '2*pi', 'single'],
+  ['Archimedean spiral', '0.5*theta', '', '0', '4*pi', 'single'],
+  ['Common area of two circles', '2*sin(theta)', '2*cos(theta)', '0', 'pi/2', 'common'],
+  ['Rose with sliders a, n', 'a*cos(n*theta)', '', '0', '2*pi', 'single', { a: { v: 3, min: 0, max: 5, step: .1 }, n: { v: 3, min: 1, max: 9, step: 1 } }]
+];
+const S = { e1: '', e2: '', lo: '0', hi: '2*pi', mode: 'single', deg: false, c1: '#f0503c', c2: '#2f8cf0', v1: true, v2: true, par: {}, sym: false, preset: '0', tab: 'curves' };
+const G = { P: {}, hits: null, extra: [], polys: [], cur: [null, null], area: null, notes: [] }; /* derived */
+const V = { x: 0, y: 0, s: 60, user: false, w: 0, h: 0 }; /* view: centre in maths units, px per unit */
+
+const defPar = n => /^[nkm]$/.test(n) ? { v: 3, min: 1, max: 10, step: 1 } : { v: 1, min: -5, max: 5, step: .1 };
+function read(src) { try { const n = parse(src); return { n, f: compile(n), src }; } catch (e) { return { err: e.message || 'Cannot read this expression' }; } }
+
+/* ============ 5. Recompute ============ */
+function recompute() {
+  const c1 = G.c1 = S.e1.trim() ? read(S.e1) : { empty: true }, c2 = G.c2 = S.e2.trim() ? read(S.e2) : { empty: true };
+  const lo = G.lo = read(S.lo), hi = G.hi = read(S.hi);
+  const names = [...new Set([c1, c2, lo, hi].flatMap(c => varsOf(c.n)))].sort();
+  for (const n of names) S.par[n] = S.par[n] || defPar(n);
+  G.names = names; G.P = Object.fromEntries(names.map(n => [n, S.par[n].v]));
+  const P = G.P;
+  for (const L of [lo, hi]) {
+    if (L.err) continue;
+    if (hasTh(L.n)) { L.err = 'A limit cannot contain θ'; continue; }
+    L.v = L.f(0, P) * (S.deg ? PI / 180 : 1);
+    if (!isFinite(L.v)) L.err = 'This limit is not a finite number';
+    else if (Math.abs(L.v) > 400) L.err = 'Keep limits within ±400 radians';
+  }
+  G.limOK = !lo.err && !hi.err;
+  G.a = G.limOK ? lo.v : 0; G.b = G.limOK ? hi.v : TAU;
+  const rad = c => c.f ? t => c.f(t, P) : null; G.r1 = rad(c1); G.r2 = rad(c2);
+
+  /* Plot range: at least [0, 2π], the limits, and enough turns to close periodic curves */
+  let d0 = Math.min(0, G.a, G.b), d1 = Math.max(TAU, G.a, G.b);
+  for (const f of [G.r1, G.r2]) if (f) for (let k = 1; k <= 12; k++) {
+    let same = true;
+    for (let i = 0; i < 40 && same; i++) { const t = .137 + i * .331, u = f(t), v = f(t + TAU * k); if (isNaN(u) !== isNaN(v) || Math.abs(u - v) > 1e-7 * Math.max(1, Math.abs(u))) same = false; }
+    if (same) { d1 = Math.max(d1, TAU * k); break; }
+  }
+  G.d0 = d0; G.d1 = d1;
+  G.cur = [G.r1, G.r2].map(f => f && sample(f, d0, d1));
+  G.nan = [G.cur[0] && !G.cur[0].any, G.cur[1] && !G.cur[1].any];
+  computeArea();
+}
+function jumps(f, l, r) { /* true when the step between two samples is a real discontinuity */
+  const d = Math.abs(f(r) - f(l)); let yl = f(l), yr = f(r);
+  for (let k = 0; k < 24; k++) {
+    const m = (l + r) / 2, ym = f(m); if (!isFinite(ym)) return true;
+    if (Math.abs(ym - yl) > Math.abs(yr - ym)) { r = m; yr = ym; } else { l = m; yl = ym; }
+  }
+  return Math.abs(yr - yl) > d * .4;
+}
+function sample(f, a, b) {
+  const n = Math.min(40000, Math.ceil((b - a) / TAU * 1440)), x = new Float64Array(n + 1), y = new Float64Array(n + 1), r = new Float64Array(n + 1), t = new Float64Array(n + 1), brk = new Uint8Array(n + 1), mags = [];
+  let any = false, wild = false;
+  for (let i = 0; i <= n; i++) { t[i] = a + (b - a) * i / n; const v = r[i] = f(t[i]); x[i] = v * Math.cos(t[i]); y[i] = v * Math.sin(t[i]); if (isFinite(v)) { any = true; mags.push(Math.abs(v)); } }
+  mags.sort((p, q) => p - q);
+  const med = mags[mags.length >> 1] || 0, top = mags[mags.length - 1] || 0;
+  for (let i = 1; i <= n; i++) if (isFinite(r[i]) && isFinite(r[i - 1]) && Math.abs(r[i] - r[i - 1]) > .05 * med + .02 * Math.min(top, 20 * med + 1) && jumps(f, t[i - 1], t[i])) { brk[i] = 1; wild = true; }
+  for (const v of r) if (Math.abs(v) === Infinity) wild = true;
+  const p80 = mags[Math.floor(mags.length * .8)] || 1;
+  return { n, x, y, r, t, brk, any, R: wild || top > 1e4 * (med || top) ? Math.min(top, Math.max(1, p80 * 1.6)) : top };
+}
+const rd = (f, t) => { const v = f(t); return isNaN(v) ? 0 : v; }; /* no real r contributes no area */
+function integrand(mode, r1, r2) {
+  if (mode === 'single') return t => .5 * rd(r1, t) ** 2;
+  const g = t => rd(r1, t) ** 2 - rd(r2, t) ** 2;
+  return { between: t => .5 * g(t), inout: t => .5 * Math.max(g(t), 0), abs: t => .5 * Math.abs(g(t)), common: t => .5 * Math.min(rd(r1, t) ** 2, rd(r2, t) ** 2) }[mode];
+}
+function shade(fo, fi, where, neg) { /* between |fi| and |fo|, on the side where fo is drawn */
+  const a = G.a, b = G.b, n = Math.min(8000, Math.max(600, Math.ceil(Math.abs(b - a) / TAU * 1800))), at = i => a + (b - a) * i / n;
+  let run = null, side = 0;
+  const close = () => { if (run) { G.polys.push({ neg, o: run.o, i: run.i }); run = null; } };
+  const push = i => { const t = at(i), o = Math.min(Math.abs(rd(fo, t)), 1e6), q = Math.min(Math.abs(rd(fi, t)), o), c = side * Math.cos(t), s = side * Math.sin(t); run.o.push(o * c, o * s); run.i.push(q * c, q * s); };
+  for (let i = 0; i < n; i++) {
+    const m = (at(i) + at(i + 1)) / 2, R = rd(fo, m), sg = R < 0 ? -1 : 1, on = where(Math.abs(R), Math.abs(rd(fi, m)), m);
+    if (!on || sg !== side) close();
+    if (on) { if (!run) { side = sg; run = { o: [], i: [] }; push(i); } push(i + 1); }
+  }
+  close();
+}
+function computeArea() {
+  G.polys = []; G.notes = []; G.area = null; G.why = '';
+  const { r1, r2, a, b } = G, m = S.mode, two = m !== 'single';
+  if (!r1) { G.why = G.c1.err ? 'Fix r₁ to see the area' : 'Enter r₁ to see the area'; return; }
+  if (two && !r2) { G.why = G.c2.err ? 'Fix r₂ to see the area' : 'This mode needs r₂'; return; }
+  if (!G.limOK) { G.why = 'Fix the limits to see the area'; return; }
+  const zero = () => 0;
+  if (m === 'single') shade(r1, zero, () => true);
+  else if (m === 'common') { shade(r1, zero, (o, _, t) => o <= Math.abs(rd(r2, t))); shade(r2, zero, (o, _, t) => o < Math.abs(rd(r1, t))); }
+  else {
+    shade(r1, r2, (o, i) => o >= i);
+    if (m === 'abs') shade(r2, r1, (o, i) => o > i);
+    if (m === 'between') shade(r2, r1, (o, i) => o > i, true);
+  }
+  const g = integrand(m, r1, r2), q = simpson(g, a, b);
+  G.area = q.v; G.areaOK = q.ok; G.gap = false;
+
+  let n1 = false, n2 = false, u1 = false, u2 = false, less = 0;
+  for (let i = 0; i <= 2000; i++) {
+    const t = a + (b - a) * i / 2000, p = r1(t), z = two ? r2(t) : 0;
+    if (p < -1e-9) n1 = true; if (isNaN(p)) u1 = true;
+    if (two) { if (z < -1e-9) n2 = true; if (isNaN(z)) u2 = true; if (Math.abs(rd(r1, t)) < Math.abs(rd(r2, t)) - 1e-9) less++; }
+  }
+  const nm = (x, y) => x && y ? 'r₁ and r₂ take' : (x ? 'r₁' : 'r₂') + ' takes';
+  if (!q.ok) G.notes.push('This integral does not settle to a finite value. A curve is probably unbounded on [α, β].');
+  if (two && (n1 || n2)) G.notes.push('Caution: ' + nm(n1, n2) + ' negative values on [α, β]. A negative radius is drawn at θ + π, so the formula can compare points on opposite sides of the pole. Check the shaded region.');
+  if (m === 'between' && less > 2) G.notes.push('|r₂| is larger than |r₁| on part of [α, β]. That part (red) is subtracted.');
+  G.gap = u1 || u2;
+  if (G.gap) G.notes.push((u1 && u2 ? 'r₁ and r₂ have' : (u1 ? 'r₁' : 'r₂') + ' has') + ' no real value on part of [α, β]. That part counts as r = 0.');
+  if (b < a) G.notes.push('β is less than α, so the sign of the integral is reversed.');
+  if (Math.abs(b - a) < 1e-12) G.notes.push('α and β are equal, so the area is 0.');
+  if (q.ok && Math.abs(b - a) > 1e-9) {
+    if (!two) { const c = sweptOnce(); if (Math.abs(q.v) - c > .01 * c + 1e-6) { G.notes.push('The curve covers some of this region more than once on [α, β], and the integral counts it each time. The region itself measures about ' + c.toFixed(2) + '.'); } }
+    else if (Math.abs(b - a) > TAU + 1e-6) G.notes.push('The limits span more than one full turn, so repeated regions are counted more than once.');
+  }
+}
+function sweptOnce() { /* area of the union of the swept sectors, whichever way r points */
+  const { r1 } = G, a = Math.min(G.a, G.b), b = Math.max(G.a, G.b), M = 2880; let s = 0;
+  for (let i = 0; i < M; i++) {
+    const ph = (i + .5) * TAU / M; let best = 0;
+    for (let k = Math.ceil((a - ph) / PI); ph + k * PI <= b; k++) { const r = rd(r1, ph + k * PI) * (k % 2 ? -1 : 1); if (r > best) best = r; }
+    s += best * best;
+  }
+  return s * PI / M;
+}
+
+/* ============ 6. Intersections ============ */
+function findHits() {
+  G.hits = null; G.extra = [];
+  const { r1, r2 } = G; if (!r1 || !r2) return 'Enter both r₁ and r₂ first.';
+  const h = roots(t => r1(t) - r2(t), 0, TAU);
+  if (!h) return 'r₁ and r₂ are the same curve on [0, 2π].';
+  G.hits = h.slice(0, 60).map(t => ({ t, x: r1(t) * Math.cos(t), y: r1(t) * Math.sin(t) }));
+  /* Meetings that r₁ = r₂ misses: the pole, and (r, θ) = (−r, θ + π) */
+  const z1 = roots(r1, 0, TAU), z2 = roots(r2, 0, TAU), known = (x, y) => [...G.hits, ...G.extra].some(p => Math.hypot(p.x - x, p.y - y) < 1e-4);
+  if (z1 && z2 && z1.length && z2.length && !known(0, 0)) G.extra.push({ x: 0, y: 0, txt: 'The pole: r₁ = 0 at θ = ' + z1.slice(0, 3).map(t => piStr(t, 'u')).join(', ') + '; r₂ = 0 at θ = ' + z2.slice(0, 3).map(t => piStr(t, 'u')).join(', ') });
+  for (const t of (roots(t => r1(t) + r2(t + PI), 0, TAU) || []).slice(0, 40)) {
+    const x = r1(t) * Math.cos(t), y = r1(t) * Math.sin(t);
+    if (!known(x, y) && Math.hypot(x, y) > 1e-6) G.extra.push({ x, y, t, txt: 'θ = ' + piStr(t, 'u') + ' on r₁ meets θ + π on r₂, r₁ = ' + r1(t).toFixed(3) });
+  }
+  return '';
+}
+function showHits(force) {
+  if (!force && G.hits === null) return;
+  const msg = findHits(), box = $('hits'); box.textContent = '';
+  const line = (txt, cls) => { const d = document.createElement('div'); d.className = cls; d.textContent = txt; box.append(d); return d; };
+  if (msg) { line(msg, 'dim'); draw(); return; }
+  if (!G.hits.length) line('r₁ = r₂ has no solution on [0, 2π].', 'dim');
+  for (const p of G.hits) {
+    const d = document.createElement('div'), s = document.createElement('span'); d.className = 'hit';
+    s.textContent = 'θ = ' + piStr(p.t, 'u') + (piFrac(p.t) && p.t ? ' ≈ ' + p.t.toFixed(4) : '') + ', r = ' + num(+G.r1(p.t).toFixed(4));
+    d.append(s);
+    for (const [k, l] of [['lo', 'α'], ['hi', 'β']]) {
+      const b = document.createElement('button'); b.textContent = 'Set ' + l; b.setAttribute('aria-label', 'Set ' + l + ' to ' + piStr(p.t, 'u'));
+      b.onclick = () => { S[k] = limText(p.t); $(k).value = S[k]; edited(); }; d.append(b);
+    }
+    box.append(d);
+  }
+  if (G.extra.length) { line('The curves also meet where r₁ = r₂ has no solution:', 'dim').style.marginTop = '8px'; for (const p of G.extra) line(p.txt, 'dim'); }
+  draw();
+}
+const limText = v => S.deg ? num(+(v * 180 / PI).toFixed(8)) : piStr(v, 'p');
+
+/* ============ 7. Canvas ============ */
+const cv = $('cv'), cx = cv.getContext('2d'); let raf = 0, hover = null;
+const X = x => V.w / 2 + (x - V.x) * V.s, Y = y => V.h / 2 - (y - V.y) * V.s;
+const draw = () => { if (!raf) raf = requestAnimationFrame(paint); };
+const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+const nice = v => { const p = 10 ** Math.floor(Math.log10(v)), m = v / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; };
+const RAYS = [0, 3, 6, 9, 2, 4, 8, 10, 1, 5, 7, 11].flatMap(k => [k, k + 12]).filter(k => [0, 2, 3, 4, 6, 8, 9, 10].includes(k % 12)).sort((a, b) => (a % 6 ? a % 2 ? 2 : 1 : 0) - (b % 6 ? b % 2 ? 2 : 1 : 0)); /* θ = kπ/12 */
+function exitPoint(c, s, inset) { /* where a ray from the pole leaves the visible box */
+  let t0 = 0, t1 = Infinity; const ox = X(0), oy = Y(0);
+  for (const [o, d, hi] of [[ox, c, V.w], [oy, -s, V.h]]) {
+    if (Math.abs(d) < 1e-12) { if (o < inset || o > hi - inset) return null; continue; }
+    const p = (inset - o) / d, q = (hi - inset - o) / d; t0 = Math.max(t0, Math.min(p, q)); t1 = Math.min(t1, Math.max(p, q));
+  }
+  return t1 > t0 ? [ox + c * t1, oy - s * t1] : null;
+}
+function paint() {
+  raf = 0; const dpr = Math.min(3, devicePixelRatio || 1), w = V.w, h = V.h; if (!w || !h) return;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0); const bg = css('--bg'), grid = css('--grid'), axis = css('--axis'), dim = css('--dim'), ink = css('--ink');
+  cx.fillStyle = bg; cx.fillRect(0, 0, w, h); cx.lineJoin = 'round'; cx.lineCap = 'round';
+  const ox = X(0), oy = Y(0), far = Math.max(Math.hypot(ox, oy), Math.hypot(w - ox, oy), Math.hypot(ox, h - oy), Math.hypot(w - ox, h - oy));
+  const nx = Math.max(0, -ox, ox - w), ny = Math.max(0, -oy, oy - h), near = Math.hypot(nx, ny), step = nice(78 / V.s);
+  cx.lineWidth = 1; cx.strokeStyle = grid; cx.beginPath();
+  const i0 = Math.max(1, Math.floor(near / V.s / step)), i1 = Math.min(i0 + 200, Math.ceil(far / V.s / step));
+  for (let i = i0; i <= i1; i++) { const r = i * step * V.s; cx.moveTo(ox + r, oy); cx.arc(ox, oy, r, 0, TAU); }
+  for (const k of RAYS) { const a = k * PI / 12; cx.moveTo(ox, oy); cx.lineTo(ox + far * Math.cos(a), oy - far * Math.sin(a)); }
+  cx.stroke();
+  cx.strokeStyle = axis; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(0, oy); cx.lineTo(w, oy); cx.moveTo(ox, 0); cx.lineTo(ox, h); cx.stroke();
+
+  for (const p of G.polys) {
+    cx.beginPath(); for (let i = 0; i < p.o.length; i += 2) cx[i ? 'lineTo' : 'moveTo'](X(p.o[i]), Y(p.o[i + 1]));
+    for (let i = p.i.length - 2; i >= 0; i -= 2) cx.lineTo(X(p.i[i]), Y(p.i[i + 1]));
+    cx.closePath(); cx.globalAlpha = .42; cx.fillStyle = p.neg ? '#d01030' : '#f2b705'; cx.fill(); cx.globalAlpha = 1;
+  }
+  cx.font = '600 13px system-ui,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  const tag = (t, x, y, col) => { cx.lineWidth = 4; cx.strokeStyle = bg; cx.strokeText(t, x, y); cx.fillStyle = col; cx.fillText(t, x, y); };
+  if (G.limOK && G.r1) {
+    const L = Math.min(V.fit || 3, 1e6);
+    [[G.a, 'α'], [G.b, 'β']].forEach(([t, n], j) => {
+      const c = Math.cos(t), s = Math.sin(t); cx.setLineDash([7, 6]); cx.lineWidth = 1.8; cx.strokeStyle = ink; cx.beginPath(); cx.moveTo(ox, oy); cx.lineTo(X(L * c), Y(L * s)); cx.stroke(); cx.setLineDash([]);
+      const o = j ? 13 : -13, e = exitPoint(c, s, 48), d = e ? Math.min(L * .96 * V.s, Math.hypot(e[0] - ox, e[1] - oy)) : L * .96 * V.s; tag(n, ox + d * c + o * s, oy - d * s + o * c, ink);
+    });
+  }
+  for (const j of [1, 0]) {
+    const q = G.cur[j]; if (!q || !(j ? S.v2 : S.v1)) continue;
+    cx.strokeStyle = j ? S.c2 : S.c1; cx.lineWidth = 2.6; cx.beginPath(); let up = true; const cap = 2e5 / V.s;
+    for (let i = 0; i <= q.n; i++) {
+      if (!isFinite(q.r[i]) || Math.abs(q.r[i]) > Math.max(cap, 0)) { up = true; continue; }
+      if (up || q.brk[i]) cx.moveTo(X(q.x[i]), Y(q.y[i])); else cx.lineTo(X(q.x[i]), Y(q.y[i])); up = false;
+    }
+    cx.stroke();
+  }
+  cx.font = '12px system-ui,sans-serif';
+  for (let i = i0; i <= i1; i++) { const x = ox + i * step * V.s; if (x > 14 && x < w - 60 && oy > 0 && oy < h - 14) tag(num(+(i * step).toPrecision(6)), x, oy + 12, dim); }
+  cx.font = '13px system-ui,sans-serif'; const put = [];
+  const over = (x, y) => (wide.matches ? x > w - 215 && y > h - 66 : x > w - 84 && y > h - 176) || (x < 190 && y < 50);
+  for (const k of RAYS) {
+    const a = k * PI / 12, p = exitPoint(Math.cos(a), Math.sin(a), 22); if (!p) continue;
+    if (put.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 42) || over(p[0], p[1])) continue;
+    put.push(p); tag(k ? piStr(a, 'u') : '0, 2π', p[0], p[1], dim);
+  }
+  const dot = (x, y, col, r = 5) => { cx.beginPath(); cx.arc(X(x), Y(y), r, 0, TAU); cx.fillStyle = col; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = bg; cx.stroke(); };
+  if (G.hits) { for (const p of G.extra) dot(p.x, p.y, dim); for (const p of G.hits) dot(p.x, p.y, ink); }
+  if (hover) {
+    const c = Math.cos(hover.t), s = Math.sin(hover.t); cx.strokeStyle = dim; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(ox, oy); cx.lineTo(X(hover.x), Y(hover.y)); cx.stroke();
+    if (S.v1 && isFinite(hover.r1)) dot(hover.r1 * c, hover.r1 * s, S.c1); if (S.v2 && isFinite(hover.r2)) dot(hover.r2 * c, hover.r2 * s, S.c2);
+  }
+}
+function fit() {
+  let a = 0, b = 0, c = 0, d = 0, R = 0;
+  [S.v1, S.v2].forEach((v, j) => { const q = G.cur[j]; if (!q || !v) return; R = Math.max(R, q.R); for (let i = 0; i <= q.n; i++) if (Math.abs(q.r[i]) <= q.R) { a = Math.min(a, q.x[i]); b = Math.max(b, q.x[i]); c = Math.min(c, q.y[i]); d = Math.max(d, q.y[i]); } });
+  if (!(b - a > 1e-9) && !(d - c > 1e-9)) { a = c = -3; b = d = 3; R = 3; }
+  V.fit = R * 1.08; const pad = Math.min(56, Math.min(V.w, V.h) * .14);
+  V.s = Math.max(1e-6, Math.min((V.w - 2 * pad) / Math.max(b - a, 1e-9), (V.h - 2 * pad) / Math.max(d - c, 1e-9))); V.x = (a + b) / 2; V.y = (c + d) / 2; V.user = false; draw();
+}
+function zoom(k, px = V.w / 2, py = V.h / 2) {
+  const s = Math.min(1e7, Math.max(1e-5, V.s * k)), mx = V.x + (px - V.w / 2) / V.s, my = V.y - (py - V.h / 2) / V.s;
+  V.x = mx - (px - V.w / 2) / s; V.y = my + (py - V.h / 2) / s; V.s = s; V.user = true; hover = null; $('tip').hidden = true; draw();
+}
+function probe(px, py) {
+  const x = V.x + (px - V.w / 2) / V.s, y = V.y - (py - V.h / 2) / V.s; let best = 16 / V.s, hit = null;
+  [S.v1, S.v2].forEach((v, j) => { const q = G.cur[j]; if (v && q) for (let i = 0; i <= q.n; i++) { const d = Math.hypot(q.x[i] - x, q.y[i] - y); if (d < best) { best = d; hit = { t: q.t[i], x: q.x[i], y: q.y[i] }; } } });
+  let t = Math.atan2(y, x); if (t < 0) t += TAU;
+  hover = hit || { t, x, y }; hover.r1 = G.r1 ? G.r1(hover.t) : NaN; hover.r2 = G.r2 ? G.r2(hover.t) : NaN;
+  const f = v => isFinite(v) ? v.toFixed(4) : 'undefined', p = piFrac(hover.t, 1e-6), tip = $('tip');
+  tip.textContent = 'θ  = ' + hover.t.toFixed(4) + (p && p.k ? ' = ' + piStr(hover.t, 'u', 1e-6) : '') + ' (' + (hover.t * 180 / PI).toFixed(1) + '°)' + (G.r1 ? '\nr₁ = ' + f(hover.r1) : '') + (G.r2 ? '\nr₂ = ' + f(hover.r2) : '') + '\n(x, y) = (' + hover.x.toFixed(3) + ', ' + hover.y.toFixed(3) + ')';
+  tip.hidden = false; const W = tip.offsetWidth, H = tip.offsetHeight;
+  tip.style.transform = `translate(${Math.max(4, px + 16 + W > V.w ? px - W - 12 : px + 16)}px,${Math.max(4, py + 16 + H > V.h ? py - H - 12 : py + 16)}px)`; draw();
+}
+const pts = new Map(); let pinch = 0;
+const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+cv.addEventListener('pointerdown', e => { try { cv.setPointerCapture(e.pointerId); } catch (_) {} pts.set(e.pointerId, pos(e)); pinch = 0; if (e.pointerType !== 'mouse' && pts.size === 1) probe(...pos(e)); });
+cv.addEventListener('pointermove', e => {
+  const p = pos(e), o = pts.get(e.pointerId);
+  if (!o) { if (e.pointerType === 'mouse') probe(...p); return; }
+  if (pts.size === 1) { V.x -= (p[0] - o[0]) / V.s; V.y += (p[1] - o[1]) / V.s; if (p[0] !== o[0] || p[1] !== o[1]) V.user = true; pts.set(e.pointerId, p); probe(...p); return; }
+  const other = [...pts].find(([id]) => id !== e.pointerId)[1], mid0 = [(o[0] + other[0]) / 2, (o[1] + other[1]) / 2], mid = [(p[0] + other[0]) / 2, (p[1] + other[1]) / 2], d0 = Math.hypot(o[0] - other[0], o[1] - other[1]), d = Math.hypot(p[0] - other[0], p[1] - other[1]);
+  V.x -= (mid[0] - mid0[0]) / V.s; V.y += (mid[1] - mid0[1]) / V.s; pts.set(e.pointerId, p); if (d0 > 5) zoom(d / d0, ...mid);
+});
+for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, e => pts.delete(e.pointerId));
+cv.addEventListener('pointerleave', () => { if (!pts.size) { hover = null; $('tip').hidden = true; draw(); } });
+cv.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode ? 20 : 1))) * .004), ...pos(e)); }, { passive: false });
+cv.addEventListener('keydown', e => {
+  const d = 40 / V.s, m = { ArrowLeft: [-d, 0], ArrowRight: [d, 0], ArrowUp: [0, d], ArrowDown: [0, -d] }[e.key];
+  if (m) { V.x += m[0]; V.y += m[1]; V.user = true; draw(); } else if (e.key === '+' || e.key === '=') zoom(1.25); else if (e.key === '-') zoom(.8); else if (e.key === '0') fit(); else return;
+  e.preventDefault();
+});
+$('zin').onclick = () => zoom(1.3); $('zout').onclick = () => zoom(1 / 1.3); $('zreset').onclick = fit;
+const stageRO = new ResizeObserver(() => { const b = $('stage').getBoundingClientRect(); V.w = b.width; V.h = b.height; if (V.user) draw(); else fit(); });
+stageRO.observe($('stage'));
+
+/* ============ 8. Formula panel ============ */
+function showMath(el, x, u, display) {
+  if (window.katex) { try { katex.render(x, el, { displayMode: !!display, throwOnError: true, strict: false }); const k = el.querySelector('.katex-display'); if (k) { k.style.textAlign = 'left'; k.style.margin = '0'; k.firstChild.style.textAlign = 'left'; } return; } catch (_) {} }
+  el.textContent = ''; const s = document.createElement('span'); s.className = 'uni'; s.textContent = u; el.append(s);
+}
+const limX = L => (S.deg || piFrac(L.v) ? piStr(L.v, 'u').replace('π', '\\pi ').replace('−', '-') : tex(L.n, G.P)), limU = L => (S.deg ? piStr(L.v, 'u') : uni(L.n, G.P));
+function formula() {
+  const m = S.mode, P = G.P, two = m !== 'single', sq = (c, f, o, z) => o + f(c.n, P) + z + (f === tex ? '^2' : '²');
+  const X1 = sq(G.c1, tex, '\\left(', '\\right)'), U1 = sq(G.c1, uni, '(', ')'), X2 = two && sq(G.c2, tex, '\\left(', '\\right)'), U2 = two && sq(G.c2, uni, '(', ')');
+  const bx = { single: X1, between: `\\left[${X1}-${X2}\\right]`, inout: `\\max\\left(${X1}-${X2},\\,0\\right)`, abs: `\\left|${X1}-${X2}\\right|`, common: `\\min\\left(${X1},\\,${X2}\\right)` }[m];
+  const bu = { single: U1, between: `[${U1} − ${U2}]`, inout: `max(${U1} − ${U2}, 0)`, abs: `|${U1} − ${U2}|`, common: `min(${U1}, ${U2})` }[m];
+  return { x: `A=\\frac12\\int_{${limX(G.lo)}}^{${limX(G.hi)}}${bx}\\,d\\theta`, u: `A = ½ ∫[${limU(G.lo)}, ${limU(G.hi)}] ${bu} dθ` };
+}
+const small = v => Math.abs(v) < 5e-7 ? 0 : v;
+function showArea() {
+  const ok = G.area !== null && G.areaOK; $('modeName').textContent = MODES[S.mode].n.replace(/ \(.*/, '');
+  if (ok) {
+    const a = small(G.area), f = a && piFrac(a, 1e-6);
+    $('big').textContent = a.toFixed(a && Math.abs(a) < 1e-3 ? 7 : 4).replace('-', '−');
+    $('bigpi').textContent = '≈ ' + (a / PI).toFixed(4).replace('-', '−') + ' π' + (f && f.k && f.d > 1 ? ' = ' + piStr(a, 'u', 1e-6) : '') + ', in square units';
+    $('badge').textContent = 'Area ≈ ' + a.toFixed(4).replace('-', '−'); $('badge').hidden = false;
+  } else { $('big').textContent = G.area === null ? '–' : 'No finite area'; $('bigpi').textContent = G.why; $('badge').hidden = true; }
+  $('notes').innerHTML = ''; for (const n of G.notes) { const d = document.createElement('div'); d.className = 'note'; d.textContent = n; $('notes').append(d); }
+}
+function showText() { /* slower work: formulas, code */
+  for (const [k, c] of [['1', G.c1], ['2', G.c2]]) {
+    const el = $('m' + k), er = $('x' + k), no = G.nan[k - 1];
+    er.textContent = c.err || (no ? 'No real values in the plotted range' : k === '1' && c.empty ? 'Enter an expression, such as 3*sin(theta)' : ''); er.hidden = !er.textContent; el.hidden = !c.n; $('e' + k).setAttribute('aria-invalid', !!c.err);
+    if (c.n) showMath(el, `r_${k}(\\theta)=` + tex(c.n), (k === '1' ? 'r₁' : 'r₂') + '(θ) = ' + uni(c.n));
+  }
+  const rl = (L, n) => L.err ? n + ': ' + L.err : n + ' = ' + (piFrac(L.v) && L.v ? piStr(L.v, 'u') + ' ≈ ' : '') + num(+L.v.toFixed(4)).replace('-', '−') + ' rad = ' + num(+(L.v * 180 / PI).toFixed(3)).replace('-', '−') + '°';
+  $('limRead').textContent = rl(G.lo, 'α') + '. ' + rl(G.hi, 'β') + '.'; $('limRead').className = G.limOK ? 'dim' : 'err'; $('lo').setAttribute('aria-invalid', !!G.lo.err); $('hi').setAttribute('aria-invalid', !!G.hi.err);
+  const M = MODES[S.mode]; showMath($('fGen'), M.x, M.u, true);
+  if (G.area !== null) { const f = formula(); showMath($('fPlug'), f.x, f.u, true); } else $('fPlug').textContent = G.why;
+  $('how').textContent = "Composite Simpson's rule with N = 4000 subintervals. The shading shows exactly what the integral measures.";
+  G.code = G.area === null ? '' : pyCode(); $('code').innerHTML = G.code ? paintPy(G.code) : ''; if (!G.code) $('code').textContent = '# ' + G.why;
+  for (const b of ['copy', 'dlpy', 'dlnb', 'run']) $(b).disabled = !G.code || (b === 'run' && busy);
+}
+let chkT = 0;
+function crossCheck() { /* math.js re-evaluates the same curves independently */
+  clearTimeout(chkT); if (!window.math || G.area === null || !G.areaOK) return;
+  chkT = setTimeout(() => {
+    try {
+      const sc = {}; for (const n of G.names) sc['p_' + n] = G.P[n];
+      const mk = c => { if (!c.n) return () => 0; const k = window.math.compile(mj(c.n)); return t => { sc.theta = t; const v = k.evaluate(sc); return typeof v === 'number' ? v : NaN; }; };
+      const v = simpson(integrand(S.mode, mk(G.c1), mk(G.c2)), G.a, G.b).v, same = Math.abs(v - G.area) <= 1e-8 * Math.max(1, Math.abs(v));
+      $('how').textContent += same ? ' A second evaluation with math.js agrees.' : ' A second evaluation with math.js gives ' + v.toFixed(6) + ', so check the expression.';
+    } catch (_) {}
+  }, 350);
+}
+
+/* ============ 9. Python ============ */
+function rSrc(c, S2) { const s = py(c.n, S2); return S2 || hasTh(c.n) ? s : '(' + s + ') * np.ones_like(theta)'; }
+const limPy = (L, S2) => { const M = S2 ? 'sp' : 'np', s = py(L.n, S2); return !S.deg ? s : S2 ? '(' + s + ')*sp.pi/180' : 'np.deg2rad(' + s + ')'; };
+function pyCode() {
+  const m = S.mode, two = !!G.r2, need2 = m !== 'single', R = Math.max(...G.cur.map((c, i) => c ? c.R : 0), 1e-6) * 1.12, step = nice(R / 4), L = [], p = s => L.push(s);
+  const T = (c, P) => tex(c.n, P).replace(/\\left|\\right/g, '');
+  p(`"""PolarLab: ${MODES[m].n.replace(/r₁/g, 'r1').replace(/r₂/g, 'r2')}`); p(`Area = ${formula().u.slice(4)}`); p('"""'); p('import numpy as np'); p('import matplotlib.pyplot as plt'); p('');
+  if (G.names.length) { p('# Parameters'); for (const n of G.names) p(`${pyName(n)} = ${plain(G.P[n])}`); p(''); }
+  p(''); p('def r1(theta):'); p('    return ' + rSrc(G.c1)); p('');
+  if (two) { p(''); p('def r2(theta):'); p('    return ' + rSrc(G.c2)); p(''); }
+  p(''); p('# Integration limits (radians)'); p('alpha = ' + limPy(G.lo)); p('beta = ' + limPy(G.hi)); p('');
+  p(''); p('def radius(f, theta):'); p('    """Evaluate r(theta). Where r is not real it contributes no area."""'); p('    with np.errstate(all="ignore"):'); p('        r = f(theta)'); p('    return np.where(np.isnan(r), 0.0, r)'); p(''); p('');
+  p('def integrand(theta):'); p('    a = radius(r1, theta)**2'); if (need2) p('    b = radius(r2, theta)**2');
+  p('    return ' + { single: '0.5 * a', between: '0.5 * (a - b)', inout: '0.5 * np.maximum(a - b, 0)', abs: '0.5 * np.abs(a - b)', common: '0.5 * np.minimum(a, b)' }[m]); p(''); p('');
+  p('def simpson(f, start, stop, n=4000):'); p('    """Composite Simpson\'s rule (n must be even)."""'); p('    t = np.linspace(start, stop, n + 1)'); p('    w = np.ones(n + 1)'); p('    w[1:-1:2] = 4'); p('    w[2:-1:2] = 2'); p('    return (stop - start) / n / 3 * np.sum(w * f(t))'); p(''); p('');
+  p('area = simpson(integrand, alpha, beta)'); if (G.areaOK) p('print(f"Area = {area:.6f}  (= {area / np.pi:.6f} * pi)")');
+  else p('print("Warning: this integral does not settle to a finite value.")');
+  p(''); p('# ---------- Plot ----------'); p('# x = r cos(theta), y = r sin(theta), so negative r reflects through the pole.'); p(`R = ${plain(+R.toPrecision(4))}  # plot radius`); p('fig, ax = plt.subplots(figsize=(8, 8))'); p('ax.set_aspect("equal")'); p('ax.axis("off")'); p('');
+  p('# Polar grid: circles, radial lines, labels in multiples of pi'); p('ring = np.linspace(0, 2 * np.pi, 400)'); p(`for c in np.arange(1, int(R / ${plain(step)}) + 1) * ${plain(step)}:`); p('    ax.plot(c * np.cos(ring), c * np.sin(ring), color="0.85", lw=0.8, zorder=0)'); p('    ax.text(c, -0.02 * R, f"{c:g}", color="0.45", fontsize=9, ha="center", va="top", zorder=4)');
+  p('rays = {'); p('    0: r"$0,\\ 2\\pi$", 2: r"$\\pi/6$", 3: r"$\\pi/4$", 4: r"$\\pi/3$",'); p('    6: r"$\\pi/2$", 8: r"$2\\pi/3$", 9: r"$3\\pi/4$", 10: r"$5\\pi/6$",'); p('    12: r"$\\pi$", 14: r"$7\\pi/6$", 15: r"$5\\pi/4$", 16: r"$4\\pi/3$",'); p('    18: r"$3\\pi/2$", 20: r"$5\\pi/3$", 21: r"$7\\pi/4$", 22: r"$11\\pi/6$",'); p('}');
+  p('for k, label in rays.items():  # angle = k * pi / 12'); p('    c, s = np.cos(k * np.pi / 12), np.sin(k * np.pi / 12)'); p('    ax.plot([0, R * c], [0, R * s], color="0.6" if k % 6 == 0 else "0.85", lw=0.8, zorder=0)'); p('    ax.text(1.08 * R * c, 1.08 * R * s, label, color="0.35", ha="center", va="center")'); p(''); p('');
+  p('def shade(outer, inner, keep, color):'); p('    """Fill between |inner| and |outer|, on the side where outer is drawn."""'); p('    t = np.linspace(alpha, beta, 3601)'); p('    mid = (t[:-1] + t[1:]) / 2'); p('    ro, ri = radius(outer, mid), radius(inner, mid)'); p('    side = np.where(ro < 0, -1, 1)'); p('    on = np.flatnonzero(keep(mid) if keep else np.ones(mid.size, bool))'); p('    if on.size == 0:'); p('        return'); p('    cuts = np.flatnonzero((np.diff(on) > 1) | (np.diff(side[on]) != 0)) + 1'); p('    for run in np.split(on, cuts):'); p('        tt = t[run[0]:run[-1] + 2]'); p('        hi = np.minimum(np.abs(radius(outer, tt)), 50 * R)'); p('        lo = np.minimum(np.abs(radius(inner, tt)), hi)'); p('        c, s = side[run[0]] * np.cos(tt), side[run[0]] * np.sin(tt)'); p('        ax.fill(np.r_[hi * c, (lo * c)[::-1]], np.r_[hi * s, (lo * s)[::-1]],'); p('                color=color, alpha=0.35, lw=0, zorder=1)'); p(''); p('');
+  if (m === 'single' || m === 'common') { p('def pole(theta):'); p('    return np.zeros_like(theta)'); p(''); p(''); }
+  const c1 = '"#f2b705"', ab = 'np.abs(radius(r1, t)) ', cd = ' np.abs(radius(r2, t))';
+  if (m === 'single') p(`shade(r1, pole, None, ${c1})`);
+  if (m === 'common') { p(`shade(r1, pole, lambda t: ${ab}<=${cd}, ${c1})`); p(`shade(r2, pole, lambda t: ${ab}>${cd}, ${c1})`); }
+  if (m === 'between' || m === 'inout' || m === 'abs') p(`shade(r1, r2, lambda t: ${ab}>=${cd}, ${c1})`);
+  if (m === 'abs') p(`shade(r2, r1, lambda t: ${ab}<${cd}, ${c1})`);
+  if (m === 'between') p(`shade(r2, r1, lambda t: ${ab}<${cd}, "#d01030")  # subtracted part`);
+  p(''); p(''); p('def draw(f, color, label):'); p(`    theta = np.linspace(${piStr(G.d0, 'y')}, ${piStr(G.d1, 'y')}, ${Math.min(40000, Math.ceil((G.d1 - G.d0) / TAU) * 2000) + 1})`); p('    with np.errstate(all="ignore"):'); p('        r = np.array(f(theta), dtype=float)'); p('    # Break the curve at asymptotes instead of joining across them'); p('    r[~np.isfinite(r) | (np.abs(r) > 50 * R)] = np.nan'); p('    r[1:][np.abs(np.diff(r)) > 0.5 * R] = np.nan'); p('    ax.plot(r * np.cos(theta), r * np.sin(theta), color=color, lw=2.4, label=label, zorder=3)'); p(''); p('');
+  p(`draw(r1, "${S.c1}", r"$r_1 = ${T(G.c1)}$")`); if (two) p(`draw(r2, "${S.c2}", r"$r_2 = ${T(G.c2)}$")`);
+  p('for angle, name, style in ((alpha, r"$\\alpha$", "--"), (beta, r"$\\beta$", "-.")):'); p('    ax.plot([0, R * np.cos(angle)], [0, R * np.sin(angle)], "k", ls=style, lw=1.3, label=name, zorder=2)'); p('');
+  p('ax.set_xlim(-1.18 * R, 1.18 * R)'); p('ax.set_ylim(-1.18 * R, 1.18 * R)'); p(G.areaOK ? 'ax.set_title(f"Area = {area:.4f}", pad=14)' : 'ax.set_title("No finite area on these limits", pad=14)'); p('ax.legend(loc="upper right", framealpha=0.95)'); p('fig.tight_layout()'); p('plt.show()');
+  if (S.sym) L.push('', ...sympyCode());
+  return L.join('\n') + '\n';
+}
+function sympyCode() {
+  if (G.gap) return ['# SymPy snippet left out: r is not real on part of [alpha, beta].', '# Choose limits where r is real (for example one loop) to get an exact value.'];
+  const m = S.mode, o = ['---------- Exact value with SymPy ----------', 'Uncomment to run (pip install sympy). Some integrals have no closed form.', 'import sympy as sp', 'theta = sp.symbols("theta", real=True)'];
+  for (const n of G.names) o.push(`${pyName(n)} = sp.Rational("${plain(G.P[n])}")`);
+  const f = (c, k) => o.push(`f${k} = ` + (/^-?[\d.]+$/.test(py(c.n, true)) ? 'sp.S(' + py(c.n, true) + ')' : py(c.n, true)));
+  f(G.c1, 1); if (m !== 'single') f(G.c2, 2);
+  o.push('a, b = ' + limPy(G.lo, true) + ', ' + limPy(G.hi, true));
+  if (m === 'single' || m === 'between') { o.push('exact = sp.integrate(sp.expand(' + (m === 'single' ? 'f1**2' : 'f1**2 - f2**2') + ') / 2, (theta, a, b))'); }
+  else {
+    const a = Math.min(G.a, G.b), b = Math.max(G.a, G.b), d = t => rd(G.r1, t) ** 2 - rd(G.r2, t) ** 2, z = (b > a && roots(d, a, b, 4000) || []).filter(t => t > a + 1e-6 && t < b - 1e-6);
+    if (z.length > 24) return ['# SymPy snippet left out: the curves cross too many times on these limits.'];
+    const cut = [G.a > G.b ? b : a, ...(G.a > G.b ? z.reverse() : z), G.a > G.b ? a : b], nm = i => i === 0 ? 'a' : i === cut.length - 1 ? 'b' : piStr(cut[i], 's'), rows = [];
+    for (let i = 0; i < cut.length - 1; i++) { const pos = d((cut[i] + cut[i + 1]) / 2) >= 0; if (m === 'inout' && !pos) continue; rows.push(`    (${nm(i)}, ${nm(i + 1)}, ${m === 'common' ? (pos ? 'f2**2' : 'f1**2') : pos ? 'f1**2 - f2**2' : 'f2**2 - f1**2'}),`); }
+    o.push('# Split where the curves cross, so each piece is a plain integral', 'pieces = [', ...rows, ']', 'exact = sum(sp.integrate(sp.expand(g) / 2, (theta, p, q)) for p, q, g in pieces)');
+  }
+  o.push('print("Exact area =", sp.simplify(exact), "=", sp.N(exact))');
+  return o.map(s => '# ' + s);
+}
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const paintPy = s => s.replace(/("""[\s\S]*?"""|[rf]?"(?:[^"\\\n]|\\.)*")|(#.*)|\b(import|as|def|return|for|in|if|else|with|from|lambda|None|print)\b|(\b\d+\.?\d*\b)|([&<>])/g, (m, a, b, c, d, e) => a ? `<span class="s">${esc(m)}</span>` : b ? `<span class="c">${esc(m)}</span>` : c ? `<span class="k">${m}</span>` : d ? `<span class="n">${m}</span>` : esc(m));
+
+function notebook() {
+  const lines = s => s.replace(/\n$/, '').split(/(?<=\n)/), M = MODES[S.mode], two = !!G.r2;
+  const md = ['# PolarLab: area in polar coordinates', '', `**Mode:** ${M.n}`, '', `$$r_1(\\theta) = ${tex(G.c1.n)}$$`, ...(two ? ['', `$$r_2(\\theta) = ${tex(G.c2.n)}$$`] : []), '',
+    ...(G.names.length ? ['**Parameters:** ' + G.names.map(n => `$${vTex(n)} = ${plain(G.P[n])}$`).join(', '), ''] : []),
+    `**Limits:** $\\alpha = ${limX(G.lo)}$, $\\beta = ${limX(G.hi)}$`, '', `$$${formula().x}$$`, '', G.areaOK ? `**Calculated area:** ${G.area.toFixed(6)} ≈ ${(G.area / PI).toFixed(6)}π` : '**Calculated area:** the integral does not settle to a finite value.', ...G.notes.map(n => '\n> ' + n)].join('\n');
+  return JSON.stringify({
+    nbformat: 4, nbformat_minor: 5, metadata: { colab: { name: 'polarlab.ipynb', provenance: [] }, kernelspec: { name: 'python3', display_name: 'Python 3', language: 'python' }, language_info: { name: 'python' } },
+    cells: [{ cell_type: 'markdown', id: 'polarlab-intro', metadata: {}, source: lines(md) }, { cell_type: 'code', id: 'polarlab-code', metadata: {}, execution_count: null, outputs: [], source: lines(G.code) }]
+  }, null, 1);
+}
+
+/* ============ 10. Copy and save ============ */
+function zip1(name, text) { /* one stored file: Claude's viewer saves .zip but not .py or .ipynb */
+  const E = new TextEncoder(), n = E.encode(name), d = E.encode(text); let c = ~0; for (const x of d) { c ^= x; for (let k = 0; k < 8; k++) c = c >>> 1 ^ (c & 1 ? 0xEDB88320 : 0); } c = ~c >>> 0;
+  const D = new Date(), tm = D.getHours() << 11 | D.getMinutes() << 5 | D.getSeconds() >> 1, dt = D.getFullYear() - 1980 << 9 | D.getMonth() + 1 << 5 | D.getDate(), o = [];
+  const u2 = v => o.push(v & 255, v >> 8 & 255), u4 = v => { u2(v & 65535); u2(v >>> 16); }, core = () => { u2(20); u2(2048); u2(0); u2(tm); u2(dt); u4(c); u4(d.length); u4(d.length); u2(n.length); u2(0); };
+  u4(0x04034b50); core(); o.push(...n); for (const x of d) o.push(x); const at = o.length;
+  u4(0x02014b50); u2(20); core(); u2(0); u2(0); u2(0); u4(0); u4(0); o.push(...n); const sz = o.length - at;
+  u4(0x06054b50); u2(0); u2(0); u2(1); u2(1); u4(sz); u4(at); u2(0); return new Uint8Array(o);
+}
+const say = t => { $('dlmsg').textContent = t; };
+let saver = null; const inClaude = !!(window.claude && window.claude.use);
+if (inClaude) window.claude.use('downloads').then(d => { saver = d; }).catch(() => {});
+async function save(name, text) {
+  if (inClaude) {
+    if (!saver) return say('This view cannot save files. Use Copy code and paste it into Colab.');
+    const z = name.replace('.', '_') + '.zip';
+    try { await saver.save({ filename: z, data: zip1(name, text) }); say('Saved ' + z + ', which contains ' + name + '. Claude’s viewer cannot save that file type directly.'); }
+    catch (e) { say(e && e.code === 'declined' ? 'Download cancelled.' : 'The file could not be saved here. Use Copy code instead.'); }
+    return;
+  }
+  const a = document.createElement('a'), u = URL.createObjectURL(new Blob([text], { type: name.endsWith('.py') ? 'text/x-python' : 'application/x-ipynb+json' }));
+  a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); say('Downloading ' + name + '. If nothing happens, this preview blocks downloads: use Copy code.');
+}
+$('dlpy').onclick = () => save('polarlab.py', G.code); $('dlnb').onclick = () => save('polarlab.ipynb', notebook());
+$('copy').onclick = async () => {
+  let ok = false; try { await navigator.clipboard.writeText(G.code); ok = true; } catch (_) {
+    const t = document.createElement('textarea'); t.value = G.code; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch (_) {} t.remove();
+  }
+  if (!ok) { getSelection().selectAllChildren($('code')); say('Copying is blocked here. The code is selected: press Ctrl or Cmd + C.'); return; }
+  $('copy').textContent = 'Copied'; setTimeout(() => { $('copy').textContent = 'Copy code'; }, 1500);
+};
+
+/* ============ 11. Pyodide (loaded only on request) ============ */
+const PYO = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'; let pyo = null, busy = false;
+function script(src, ms = 20000) {
+  return new Promise((ok, no) => { const s = document.createElement('script'), t = setTimeout(() => no(Error('timeout')), ms); s.src = src; s.onload = () => { clearTimeout(t); ok(); }; s.onerror = () => { clearTimeout(t); s.remove(); no(Error('blocked')); }; document.head.append(s); });
+}
+const limit = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(Error('timeout')), ms))]);
+async function runPy() {
+  if (busy || !G.code) return; const src = G.code, msg = t => { $('runmsg').textContent = t; }; busy = true; $('run').disabled = true; $('runerr').hidden = true; let step = 'load';
+  try {
+    if (!pyo) {
+      msg('Loading Python (1 of 3)…'); if (!window.loadPyodide) await script(PYO + 'pyodide.js', 30000);
+      const k = await limit(loadPyodide({ indexURL: PYO }), 90000);
+      msg('Loading NumPy and Matplotlib (2 of 3)…'); await limit(k.loadPackage(['numpy', 'matplotlib']), 180000);
+      await k.runPythonAsync('import numpy, matplotlib'); pyo = k;
+    }
+    msg('Running (3 of 3)…'); await new Promise(r => setTimeout(r, 30)); step = 'run'; let out = '';
+    pyo.setStdout({ batched: s => { out += s + '\n'; } }); pyo.globals.set('_src', src);
+    const png = await pyo.runPythonAsync(`
+import matplotlib, warnings, io, base64
+matplotlib.use("agg")
+import matplotlib.pyplot as _plt
+warnings.filterwarnings("ignore", message=".*non-(interactive|GUI).*")
+_plt.close("all")
+exec(compile(_src, "polarlab.py", "exec"), {"__name__": "__main__"})
+_b = io.BytesIO(); _plt.gcf().savefig(_b, format="png", dpi=130)
+base64.b64encode(_b.getvalue()).decode()`);
+    $('out').textContent = out; $('out').hidden = false; $('fig').src = 'data:image/png;base64,' + png; $('fig').hidden = false; msg('Finished. Change a curve and run again to update the figure.');
+  } catch (e) {
+    msg(''); $('runerr').hidden = false;
+    $('runerr').textContent = step === 'run' ? 'Python stopped with an error: ' + String(e.message || e).trim().split('\n').pop()
+      : 'Python could not load here. ' + (navigator.onLine === false ? 'You appear to be offline.' : 'This preview, or your network, may be blocking the Pyodide download.') + ' Use Copy code or Download .ipynb in the Python code tab and run it in Google Colab, or open the PolarLab HTML file directly in a browser and try again.';
+  }
+  busy = false; $('run').disabled = !G.code;
+}
+$('run').onclick = runPy;
+
+/* ============ 12. Interface ============ */
+let slow = 0, last = 0, playing = {};
+function refresh() { /* fast part now, slow part at most every 130 ms */
+  recompute(); if (!V.user && !Object.keys(playing).length && V.w) fit(); showArea(); draw(); if (hover) { hover = null; $('tip').hidden = true; }
+  clearTimeout(slow); const go = () => { last = performance.now(); showText(); if (!Object.keys(playing).length) { showHits(false); crossCheck(); } };
+  if (performance.now() - last > 130) go(); else slow = setTimeout(go, 130);
+  keep();
+}
+const edited = () => { S.preset = ''; $('preset').value = ''; refresh(); if ($('pars').dataset.k !== G.names.join()) sliders(); };
+function sliders() {
+  const box = $('pars'); box.dataset.k = G.names.join(); box.textContent = ''; $('parBox').hidden = !G.names.length;
+  for (const n of Object.keys(playing)) if (!G.names.includes(n)) delete playing[n];
+  for (const n of G.names) {
+    const p = S.par[n], d = document.createElement('div'); d.className = 'par';
+    d.innerHTML = `<b>${GU[n] || n.replace(/_(.*)/, '<sub>$1</sub>')} <span></span></b><input type="range" id="s-${n}" aria-label="Value of ${n}"><button></button><div class="lim">${['min', 'max', 'step'].map(k => `<label>${k}<input type="number" step="any" inputmode="decimal" id="${k}-${n}" data-k="${k}"></label>`).join('')}</div>`;
+    const [r] = d.getElementsByTagName('input'), b = d.querySelector('button'), out = d.querySelector('b span');
+    const show = () => { r.min = p.min; r.max = p.max; r.step = p.step; r.value = p.v; out.textContent = '= ' + plain(p.v); b.textContent = playing[n] ? 'Pause' : 'Play'; b.setAttribute('aria-label', b.textContent + ' ' + n); };
+    d.querySelectorAll('.lim input').forEach(i => { i.value = p[i.dataset.k]; i.onchange = () => { const v = parseFloat(i.value), k = i.dataset.k; if (!isFinite(v) || (k === 'step' && v <= 0) || (k === 'min' && v >= p.max) || (k === 'max' && v <= p.min)) { i.value = p[k]; return; } p[k] = v; p.v = Math.min(p.max, Math.max(p.min, p.v)); show(); refresh(); }; });
+    r.oninput = () => { delete playing[n]; p.v = +r.value; show(); refresh(); };
+    b.onclick = () => { if (playing[n]) { delete playing[n]; show(); refresh(); } else { playing[n] = { dir: p.v >= p.max ? -1 : 1, x: p.v }; show(); tick0 = 0; requestAnimationFrame(tick); } };
+    p.show = show; show(); box.append(d);
+  }
+}
+let tick0 = 0, ticking = 0;
+function tick(now) {
+  if (ticking === now) return; ticking = now; const names = Object.keys(playing); if (!names.length) return;
+  const dt = tick0 ? Math.min(.1, (now - tick0) / 1000) : 0; tick0 = now; let moved = false;
+  for (const n of names) {
+    const a = playing[n], p = S.par[n]; a.x += a.dir * dt * (p.max - p.min) / 8; if (a.x >= p.max) { a.x = p.max; a.dir = -1; } if (a.x <= p.min) { a.x = p.min; a.dir = 1; }
+    const v = Math.min(p.max, +(p.min + Math.round((a.x - p.min) / p.step) * p.step).toPrecision(10)); if (v !== p.v) { p.v = v; p.show(); moved = true; }
+  }
+  if (moved) refresh(); requestAnimationFrame(tick);
+}
+function sync() {
+  for (const k of ['e1', 'e2', 'lo', 'hi', 'c1', 'c2', 'mode', 'preset']) $(k).value = S[k];
+  for (const k of ['v1', 'v2']) { $(k).setAttribute('aria-pressed', S[k]); }
+  $('sym').checked = S.sym; $('uRad').setAttribute('aria-pressed', !S.deg); $('uDeg').setAttribute('aria-pressed', S.deg);
+}
+function usePreset(i) {
+  const [, e1, e2, lo, hi, mode, par] = PRESETS[i]; playing = {};
+  Object.assign(S, { e1, e2, lo, hi, mode, deg: false, preset: String(i), v1: true, v2: true, par: par ? JSON.parse(JSON.stringify(par)) : {} });
+  V.user = false; G.hits = null; $('hits').textContent = ''; sync(); refresh(); sliders();
+}
+$('preset').innerHTML = '<option value="" hidden>Custom</option>' + PRESETS.map((p, i) => `<option value="${i}">${p[0]}</option>`).join('');
+$('mode').innerHTML = Object.entries(MODES).map(([k, m]) => `<option value="${k}">${m.n}</option>`).join('');
+$('preset').onchange = e => { if (e.target.value !== '') usePreset(+e.target.value); };
+$('mode').onchange = e => { S.mode = e.target.value; edited(); };
+for (const k of ['e1', 'e2', 'lo', 'hi']) $(k).addEventListener('input', e => { S[k] = e.target.value; clearTimeout($(k)._t); $(k)._t = setTimeout(edited, 110); });
+for (const k of ['c1', 'c2']) $(k).addEventListener('input', e => { S[k] = e.target.value; refresh(); });
+for (const k of ['v1', 'v2']) $(k).onclick = () => { S[k] = !S[k]; sync(); draw(); keep(); };
+$('sym').onchange = e => { S.sym = e.target.checked; refresh(); };
+$('swap').onclick = () => { [S.e1, S.e2] = [S.e2, S.e1]; sync(); edited(); };
+$('find').onclick = () => showHits(true);
+function unit(deg) {
+  if (S.deg === deg) return;
+  for (const k of ['lo', 'hi']) { const L = G[k]; if (L.err) continue; if (varsOf(L.n).length) S[k] = deg ? `(${S[k]})*180/pi` : `(${S[k]})*pi/180`; else S[k] = deg ? num(+(L.v * 180 / PI).toFixed(8)) : piStr(L.v, 'p'); }
+  S.deg = deg; sync(); refresh();
+}
+$('uRad').onclick = () => unit(false); $('uDeg').onclick = () => unit(true);
+const TABS = [...document.querySelectorAll('nav button')], wide = matchMedia('(min-width:1080px)');
+function tab(t, focus) {
+  S.tab = t; document.querySelector('main').dataset.tab = t; const eff = wide.matches && t === 'curves' ? 'area' : t;
+  for (const b of TABS) { const on = b.dataset.t === eff; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); } keep();
+}
+for (const b of TABS) {
+  b.onclick = () => tab(b.dataset.t);
+  b.onkeydown = e => { const L = TABS.filter(x => x.offsetParent), i = L.indexOf(b), j = { ArrowRight: i + 1, ArrowLeft: i - 1 }[e.key]; if (j !== undefined) { e.preventDefault(); tab(L[(j + L.length) % L.length].dataset.t, true); } };
+}
+wide.addEventListener('change', () => tab(S.tab));
+function theme(light) { document.documentElement.classList.toggle('light', light); $('theme').textContent = light ? 'Dark mode' : 'Light mode'; $('theme').setAttribute('aria-pressed', light); document.querySelector('meta[name=theme-color]').content = light ? '#ffffff' : '#000000'; draw(); }
+$('theme').onclick = () => { const l = !document.documentElement.classList.contains('light'); theme(l); try { localStorage.setItem('polarlab-theme', l ? 'light' : 'dark'); } catch (_) {} };
+
+/* Keep the work on screen when the page itself is updated */
+function keep() { try { window.claude?.hot?.snapshot(() => JSON.parse(JSON.stringify(S))); } catch (_) {} }
+let started = false;
+function start(d) {
+  if (started) return; started = true; let l = false; try { l = localStorage.getItem('polarlab-theme') === 'light'; } catch (_) {} theme(l);
+  if (d && typeof d.e1 === 'string') { for (const k in S) if (k in d) S[k] = d[k]; sync(); refresh(); sliders(); } else usePreset(0);
+  tab(S.tab);
+}
+const hot = window.claude?.hot; if (hot?.ready) { hot.ready(start); } else start(hot?.data);
+
+/* ============ 13. Optional libraries, loaded after first paint ============ */
+async function anyOf(list) { for (const u of list) { try { await script(u); return true; } catch (_) {} } return false; }
+const CF = 'https://cdnjs.cloudflare.com/ajax/libs/', JD = 'https://cdn.jsdelivr.net/npm/';
+function sheet(list) { const [u, ...rest] = list; if (!u) return Promise.resolve(false); return new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = u; l.onload = () => ok(true); l.onerror = () => { l.remove(); sheet(rest).then(ok); }; document.head.append(l); }); }
+setTimeout(async () => {
+  sheet([CF + 'KaTeX/0.16.9/katex.min.css', JD + 'katex@0.16.9/dist/katex.min.css']).then(async ok => {
+    if (!ok) return; await anyOf([CF + 'KaTeX/0.16.9/katex.min.js', JD + 'katex@0.16.9/dist/katex.min.js']); if (window.katex) showText();
+  });
+  await anyOf([CF + 'mathjs/12.4.1/math.min.js', JD + 'mathjs@12.4.1/lib/browser/math.js']); if (window.math) refresh();
+}, 60);
+</script>
+</body>
+</html>
